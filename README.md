@@ -14,15 +14,8 @@ bridge (`gems/*`).
 
 Roda, Hanami and plain Rack applications need no gem: the webhook Rack app of the SDK is enough.
 
-All the gems need Ruby 3.3 or newer. Until they are on RubyGems, take them from GitHub (the
-README of each gem has the lines for its Gemfile), for example:
-
-```ruby
-# Gemfile
-gem "newsman-sdk", git: "https://github.com/Newsman/newsman-sdk-ruby", tag: "1.0.0"
-gem "newsman-bridge-rails", git: "https://github.com/Newsman/newsman-bridges-ruby", tag: "1.0.0",
-                            glob: "gems/*/*.gemspec"
-```
+All the gems need Ruby 3.3 or newer and are on RubyGems. The README of each gem has the lines
+for its Gemfile.
 
 ## Working here
 

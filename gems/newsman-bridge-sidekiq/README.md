@@ -18,15 +18,6 @@ Built on the NewsMAN SDK for Ruby (`newsman-sdk`). Part of
 gem "newsman-bridge-sidekiq"
 ```
 
-Until the gems are on RubyGems, take them from GitHub:
-
-```ruby
-# Gemfile
-gem "newsman-sdk", git: "https://github.com/Newsman/newsman-sdk-ruby", tag: "1.0.0"
-gem "newsman-bridge-sidekiq", git: "https://github.com/Newsman/newsman-bridges-ruby", tag: "1.0.0",
-                              glob: "gems/*/*.gemspec"
-```
-
 Then set it up where the application sets Sidekiq up (in Rails, an initializer):
 
 ```ruby

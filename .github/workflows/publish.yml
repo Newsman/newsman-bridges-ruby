@@ -40,6 +40,9 @@ jobs:
           done
           ls pkg
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          # The RubyGems account (newsman_integrations) that owns the gems: a new gem needs it.
+          owner: '258217'
       - name: Push
         run: |
           # The Rails bridge first: Solidus and Spree depend on it.

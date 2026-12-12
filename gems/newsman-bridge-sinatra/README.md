@@ -21,15 +21,6 @@ Another Rack framework (Roda, Hanami, a `config.ru`) can mount the webhook app o
 gem "newsman-bridge-sinatra"
 ```
 
-Until the gems are on RubyGems, take them from GitHub:
-
-```ruby
-# Gemfile
-gem "newsman-sdk", git: "https://github.com/Newsman/newsman-sdk-ruby", tag: "1.0.0"
-gem "newsman-bridge-sinatra", git: "https://github.com/Newsman/newsman-bridges-ruby", tag: "1.0.0",
-                              glob: "gems/*/*.gemspec"
-```
-
 ```ruby
 require "sinatra/base"
 require "newsman/bridge/sinatra"

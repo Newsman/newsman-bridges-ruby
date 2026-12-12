@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# The SDK from the folder next to this repository (CI checks it out there).
+gem "newsman-sdk", path: "../../../newsman-sdk-ruby"
+
+# RAILS_VERSION picks the Rails the tests run on: "8.1" (default) or "7.2". The 7.2 run uses
+# gemfiles/rails_7_2.gemfile, which has its own lock file.
+rails_version = ENV.fetch("RAILS_VERSION", "8.1")
+%w[railties actionmailer activejob].each { |name| gem name, "~> #{rails_version}.0" }
+
+group :development do
+  gem "minitest", "~> 5.25"
+  gem "rake", "~> 13.2"
+  gem "rubocop", "~> 1.75"
+  gem "rubocop-minitest", "~> 0.38"
+end

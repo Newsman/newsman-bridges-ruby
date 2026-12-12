@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# The SDK from the folder next to this repository (CI checks it out there).
+gem "newsman-sdk", path: "../../../newsman-sdk-ruby"
+
+# SINATRA_VERSION picks the Sinatra the tests run on: "4.2" (default) or "3.2". The 3.2 run uses
+# gemfiles/sinatra_3_2.gemfile, which has its own lock file.
+gem "sinatra", "~> #{ENV.fetch("SINATRA_VERSION", "4.2")}.0"
+
+group :development do
+  gem "minitest", "~> 5.25"
+  gem "rack-test", "~> 2.2"
+  gem "rake", "~> 13.2"
+  gem "rubocop", "~> 1.75"
+  gem "rubocop-minitest", "~> 0.38"
+end

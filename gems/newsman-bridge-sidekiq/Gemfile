@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# The SDK from the folder next to this repository (CI checks it out there).
+gem "newsman-sdk", path: "../../../newsman-sdk-ruby"
+
+# SIDEKIQ_VERSION picks the Sidekiq the tests run on: "8.1" (default) or "7.3". The 7.3 run uses
+# gemfiles/sidekiq_7_3.gemfile, which has its own lock file.
+gem "sidekiq", "~> #{ENV.fetch("SIDEKIQ_VERSION", "8.1")}.0"
+
+group :development do
+  gem "minitest", "~> 5.25"
+  gem "rake", "~> 13.2"
+  gem "rubocop", "~> 1.75"
+  gem "rubocop-minitest", "~> 0.38"
+end

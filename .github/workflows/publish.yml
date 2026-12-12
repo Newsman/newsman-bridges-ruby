@@ -1,0 +1,51 @@
+name: Publish to RubyGems
+
+# Runs when a GitHub Release is published. Its tag says what goes to RubyGems:
+#   <name>-X.Y.Z  one gem (rails-1.2.3 publishes newsman-bridge-rails 1.2.3)
+#   X.Y.Z         every gem of the repository whose version is X.Y.Z
+# The version in the tag must be the version of the gem. RubyGems trusts this workflow
+# (trusted publishing): no API key is kept on GitHub.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    name: Build and push
+    runs-on: ubuntu-latest
+    environment: rubygems
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - name: Build the gems the tag names
+        run: |
+          tag="$GITHUB_REF_NAME"
+          case "$tag" in
+            [0-9]*) names=$(ls gems | sed 's/^newsman-bridge-//'); version="$tag" ;;
+            *-[0-9]*) names="${tag%-*}"; version="${tag##*-}" ;;
+            *) echo "tag $tag names no version"; exit 1 ;;
+          esac
+          mkdir -p pkg
+          for name in $names; do
+            dir="gems/newsman-bridge-$name"
+            test -d "$dir" || { echo "no gem $name in this repository"; exit 1; }
+            (cd "$dir" && gem build "newsman-bridge-$name.gemspec" --output "../../pkg/newsman-bridge-$name.gem")
+            built=$(ruby -rrubygems/package -e 'print Gem::Package.new(ARGV[0]).spec.version' "pkg/newsman-bridge-$name.gem")
+            test "$built" = "$version" || { echo "newsman-bridge-$name is $built, the tag says $version"; exit 1; }
+          done
+          ls pkg
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - name: Push
+        run: |
+          # The Rails bridge first: Solidus and Spree depend on it.
+          for gem in pkg/newsman-bridge-rails.gem pkg/*.gem; do
+            if [ -f "$gem" ] && [ ! -f "$gem.pushed" ]; then
+              gem push "$gem"
+              touch "$gem.pushed"
+            fi
+          done

@@ -1,0 +1,4 @@
+<%# The purchase event, right after the checkout only (the flash Solidus sets then). Locals: order; always: true to print it on every view of the page. %>
+<% if local_assigns[:always] || flash["order_completed"] %>
+<%= newsman_solidus_purchase_script(order, pageview: local_assigns.fetch(:pageview, false)) %>
+<% end %>

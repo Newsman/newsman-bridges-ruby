@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+# The tests on Sinatra 3.2 (Rack 2): BUNDLE_GEMFILE=gemfiles/sinatra_3_2.gemfile bundle exec rake test
+ENV["SINATRA_VERSION"] = "3.2"
+eval_gemfile File.expand_path("../Gemfile", __dir__)
+
+# Rack 2 needs these, which are no longer part of Ruby 4.0.
+gem "logger"
+gem "ostruct"

@@ -1,0 +1,34 @@
+# frozen_string_literal: true
+
+# NewsMAN (newsman-bridge-rails).
+#
+# The API token, "<user id>-<api key>" from the NewsMAN account (Settings > API), is read from
+# config.newsman.token, then from the credentials (newsman: token:), then from
+# ENV["NEWSMAN_API_TOKEN"]. Keep it out of this file.
+Rails.application.configure do
+  # The list the email and the jobs use (also read from the credentials and ENV["NEWSMAN_LIST_ID"]).
+<% if list_id_value -%>
+  config.newsman.list_id = <%= list_id_value %>
+<% else -%>
+  # config.newsman.list_id = 12345
+<% end -%>
+
+  # The SMTP account of the list, when it has several.
+  # config.newsman.account_id = "..."
+
+  # The remarketing id, for <%%= newsman_tracking_script %> (NewsMAN account, Settings > Remarketing).
+  # config.newsman.remarketing_id = "..."
+
+  # Who gets the webhook events, besides ActiveSupport::Notifications "newsman.webhook.<type>":
+  # an object with call(event), or the name of a class with one.
+  # config.newsman.webhook_handler = "NewsmanWebhookHandler"
+
+  # The IP address sent with subscribes and unsubscribes made without one (the server's public address).
+  # config.newsman.default_ip = "203.0.113.7"
+
+  # The queue of the NewsMAN jobs.
+  # config.newsman.queue_name = "default"
+
+  # Send the email of Action Mailer through NewsMAN.
+  # config.action_mailer.delivery_method = :newsman
+end

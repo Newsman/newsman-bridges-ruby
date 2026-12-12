@@ -1,0 +1,4 @@
+<%# The purchase event, right after the checkout only (flash[:order_completed], set by the storefront). Locals: order; always: true to print it on every view of the page. %>
+<% if local_assigns[:always] || flash[:order_completed] %>
+<%= newsman_spree_purchase_script(order, pageview: local_assigns.fetch(:pageview, false)) %>
+<% end %>

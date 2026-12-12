@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# The SDK from the folder next to this repository (CI checks it out there), and the Rails bridge
+# from this repository.
+gem "newsman-bridge-rails", path: "../newsman-bridge-rails"
+gem "newsman-sdk", path: "../../../newsman-sdk-ruby"
+
+group :development do
+  gem "factory_bot", "~> 6.5"
+  gem "minitest", "~> 5.25"
+  gem "rake", "~> 13.2"
+  gem "rubocop", "~> 1.75"
+  gem "rubocop-minitest", "~> 0.38"
+  gem "solidus_legacy_promotions", "~> 4.8"
+  # solidus_core loads the Sprockets railtie (its engine declares assets).
+  gem "sprockets-rails", "~> 3.5"
+  gem "sqlite3", ">= 2.1"
+end

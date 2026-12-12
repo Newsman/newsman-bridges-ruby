@@ -1,0 +1,7 @@
+/vendor/
+/Gemfile.lock
+/gemfiles/*.lock
+/.bundle/
+/pkg/
+/tmp/
+/gemfiles/.bundle/

@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags-ignore: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Each gem takes the SDK from the folder next to this repository (path: ../../../newsman-sdk-ruby
+# in its Gemfile), so the SDK is checked out there.
+jobs:
+  test:
+    name: ${{ matrix.gem }} on Ruby ${{ matrix.ruby }}${{ matrix.gemfile && format(' ({0})', matrix.gemfile) || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gem: [rails, sidekiq, sinatra, solidus, spree]
+        ruby: ['3.3', '3.4', '4.0']
+        gemfile: ['']
+        include:
+          - { gem: rails, ruby: '3.4', gemfile: rails_7_2 }
+          - { gem: sidekiq, ruby: '3.4', gemfile: sidekiq_7_3 }
+          - { gem: sinatra, ruby: '3.4', gemfile: sinatra_3_2 }
+    services:
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/newsman-bridges-ruby/gems/newsman-bridge-${{ matrix.gem }}/${{ matrix.gemfile && format('gemfiles/{0}.gemfile', matrix.gemfile) || 'Gemfile' }}
+      NEWSMAN_TEST_REDIS_URL: redis://127.0.0.1:6379/11
+    defaults:
+      run:
+        working-directory: newsman-bridges-ruby/gems/newsman-bridge-${{ matrix.gem }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: newsman-bridges-ruby
+      - uses: actions/checkout@v7
+        with:
+          repository: Newsman/newsman-sdk-ruby
+          path: newsman-sdk-ruby
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          working-directory: newsman-bridges-ruby/gems/newsman-bridge-${{ matrix.gem }}
+          bundler-cache: true
+      - name: Dummy application of the tests (Spree)
+        if: matrix.gem == 'spree'
+        run: bundle exec rake test_app
+      - run: bundle exec rake test
+      - name: RuboCop
+        if: matrix.gemfile == ''
+        run: bundle exec rubocop
+
+  build:
+    name: Gems build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - name: Build every gem
+        run: |
+          for dir in gems/*/; do
+            (cd "$dir" && gem build ./*.gemspec)
+          done

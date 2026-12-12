@@ -1,0 +1,5 @@
+# frozen_string_literal: true
+
+# The tests on Sidekiq 7.3: BUNDLE_GEMFILE=gemfiles/sidekiq_7_3.gemfile bundle exec rake test
+ENV["SIDEKIQ_VERSION"] = "7.3"
+eval_gemfile File.expand_path("../Gemfile", __dir__)
